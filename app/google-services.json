@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "471350517064",
+    "project_id": "multistoreapp-cbbf4",
+    "storage_bucket": "multistoreapp-cbbf4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:471350517064:android:ad7c0be0d586db497a677d",
+        "android_client_info": {
+          "package_name": "com.example.multistoreapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9AqAPmuzeW5YjqFEvtxt0Eeh0Z0adwig"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

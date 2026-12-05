@@ -1,0 +1,39 @@
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+.DS_Store
+Thumbs.db
+*.jks
+*.keystore
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# Firebase CLI
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+database-debug.log
+storage-debug.log
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Credenciales privadas: NUNCA se suben a GitHub
+service-account*.json
+*-firebase-adminsdk-*.json
+.env
+.env.*
+
+# app/google-services.json se sube a propósito (solo contiene claves de cliente).
+# Si el repositorio es público y prefieres no subirlo, quita el # de la siguiente línea:
+# app/google-services.json
