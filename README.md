@@ -37,7 +37,7 @@ users/{uid}
   uid, firstName, lastName, email, phone, role, createAt
 
 stores/{storeId}
-  id, sellerId, name, description, category, imageURL, isActive, createAt
+  id, sellerId, name, description, category, imageURL, active, createAt
 
 products/{productId}
   id, storeId, name, description, category,
