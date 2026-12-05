@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(storeId) {
+      return signedIn()
+        && get(/databases/$(database)/documents/stores/$(storeId)).data.sellerId == request.auth.uid;
+    }
+    function validProduct(p) {
+      return p.name is string && p.name.size() > 0
+        && p.price is number && p.price >= 0
+        && p.stock is int && p.stock >= 0;
+    }
+
+    match /users/{userId} {
+      // El rol solo puede ser SELLER o CUSTOMER y se fija al crear la cuenta.
+      allow create: if signedIn() && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.role in ["SELLER", "CUSTOMER"];
+      allow read, delete: if signedIn() && request.auth.uid == userId;
+      // Evita escalada de privilegios: el usuario no puede cambiar su rol ni su uid.
+      allow update: if signedIn() && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.uid == resource.data.uid;
+    }
+
+    match /stores/{storeId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.sellerId == request.auth.uid
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "SELLER";
+      // El dueño no puede transferir la tienda a otro vendedor.
+      allow update: if signedIn()
+        && resource.data.sellerId == request.auth.uid
+        && request.resource.data.sellerId == resource.data.sellerId;
+      allow delete: if signedIn()
+        && resource.data.sellerId == request.auth.uid;
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if signedIn() && isOwner(request.resource.data.storeId)
+        && validProduct(request.resource.data);
+      allow update: if signedIn() && isOwner(resource.data.storeId)
+        && request.resource.data.storeId == resource.data.storeId
+        && validProduct(request.resource.data);
+      allow delete: if signedIn() && isOwner(resource.data.storeId);
+    }
+  }
+}
