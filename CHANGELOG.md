@@ -8,6 +8,10 @@ Formato basado en *Keep a Changelog*. Cada versión se marca en Git con una etiq
 - Edición de productos e imágenes con Firebase Storage.
 - Carrito, pedidos y recuperación de contraseña.
 
+## [1.0.1] - 2026-12-04
+### Corregido
+- README: el campo de la tienda se llama `active`, no `isActive` (hotfix).
+
 ## [1.0.0] - 2026-12-04
 ### Agregado
 - Registro de clientes y vendedores con Firebase Authentication.
