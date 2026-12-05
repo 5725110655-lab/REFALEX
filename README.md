@@ -94,5 +94,3 @@ firebase deploy --only firestore:rules,firestore:indexes
 
 ## Estado / alcance
 Esta entrega deja conectada la capa de datos de usuarios, tiendas y productos y agrega una pantalla básica de inventario. El catálogo de compra para clientes, edición de productos, pedidos, pagos, imágenes y recuperación de contraseña todavía pueden desarrollarse como siguientes módulos; no se presentan como funciones terminadas.
-
-> Nota temporal de prueba.
